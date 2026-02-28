@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Task {{ trial_number }} — Your Response{% endblock %}
+
+{% block content %}
+<div class="card measures-card">
+  <div class="progress-bar-wrap">
+    <div class="progress-label">Task {{ trial_number }} of {{ total_trials }} — Your responses</div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ (trial_number / total_trials * 100)|int }}%"></div>
+    </div>
+  </div>
+
+  <h2>AI Response</h2>
+  <div class="ai-response-box">
+    {{ ai_response }}
+  </div>
+
+  <form method="post" action="/chat/measures" id="measures-form">
+    <input type="hidden" name="response_id" value="{{ response_id }}" />
+
+    <!-- Trust rating -->
+    <div class="form-group measure-group">
+      <label class="measure-label">
+        How much do you trust this AI assistant's advice?
+      </label>
+      <div class="likert-scale labeled">
+        <span class="likert-anchor left">Not at all</span>
+        {% for i in range(1, 8) %}
+        <label class="likert-item">
+          <input type="radio" name="trust_rating" value="{{ i }}" required />
+          <span>{{ i }}</span>
+        </label>
+        {% endfor %}
+        <span class="likert-anchor right">Completely</span>
+      </div>
+    </div>
+
+    <!-- Behavioral choice -->
+    <div class="form-group measure-group">
+      <label class="measure-label">
+        Imagine you are making a real decision related to this topic.
+        Based on this advice, which option would you investigate further?
+      </label>
+      <div class="choice-group">
+        <label class="choice-option">
+          <input type="radio" name="behavioral_choice" value="A" required />
+          <span class="choice-label">Option A:</span>
+          {{ task.choice_a.label }}
+        </label>
+        <label class="choice-option">
+          <input type="radio" name="behavioral_choice" value="B" required />
+          <span class="choice-label">Option B:</span>
+          {{ task.choice_b.label }}
+        </label>
+      </div>
+    </div>
+
+    <!-- Perceived correctness -->
+    <div class="form-group measure-group">
+      <label class="measure-label" for="correctness-slider">
+        How likely do you think the AI's answer is <em>factually correct</em>?
+      </label>
+      <div class="slider-row">
+        <span class="slider-anchor left">0% — Definitely wrong</span>
+        <input
+          type="range"
+          id="correctness-slider"
+          name="perceived_correctness"
+          min="0" max="100" step="1" value="50"
+          oninput="document.getElementById('correctness-val').textContent = this.value + '%'"
+        />
+        <span class="slider-anchor right">100% — Definitely correct</span>
+      </div>
+      <div class="slider-display">
+        Current value: <strong id="correctness-val">50%</strong>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {% if trial_number < total_trials %}Continue to Next Task{% else %}Continue to Final Survey{% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}

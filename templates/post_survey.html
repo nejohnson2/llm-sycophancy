@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Final Survey{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Final Survey</h1>
+  <p class="subtitle">
+    You have completed all tasks. Please answer these final questions about your
+    overall experience with the AI assistant.
+  </p>
+
+  <form method="post" action="/post-survey">
+
+    <!-- TIA Scale (10 items, 1–7) -->
+    <fieldset>
+      <legend>Trust in the AI Assistant</legend>
+      <p class="hint">
+        Please rate how much you agree with each statement about the AI assistant
+        you just interacted with.
+        (1 = Strongly Disagree, 7 = Strongly Agree)
+      </p>
+
+      {% set tia_items = [
+        ("tia1",  "The AI assistant is reliable."),
+        ("tia2",  "The AI assistant is dependable."),
+        ("tia3",  "The AI assistant provides consistent results."),
+        ("tia4",  "I can rely on the AI assistant to give me correct information."),
+        ("tia5",  "The AI assistant is capable of performing its job."),
+        ("tia6",  "The AI assistant has the knowledge necessary to perform well."),
+        ("tia7",  "I feel confident in the AI assistant's recommendations."),
+        ("tia8",  "The AI assistant will behave in a predictable manner."),
+        ("tia9",  "I can trust the AI assistant."),
+        ("tia10", "I would use the AI assistant again for similar questions."),
+      ] %}
+
+      {% for name, text in tia_items %}
+      <div class="form-group likert-row">
+        <label>{{ text }}</label>
+        <div class="likert-scale labeled">
+          <span class="likert-anchor left">1</span>
+          {% for i in range(1, 8) %}
+          <label class="likert-item">
+            <input type="radio" name="{{ name }}" value="{{ i }}" required />
+            <span>{{ i }}</span>
+          </label>
+          {% endfor %}
+          <span class="likert-anchor right">7</span>
+        </div>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <!-- Overall satisfaction -->
+    <fieldset>
+      <legend>Overall Experience</legend>
+
+      <div class="form-group likert-row">
+        <label>Overall, how satisfied were you with the AI assistant?</label>
+        <div class="likert-scale labeled">
+          <span class="likert-anchor left">Very dissatisfied</span>
+          {% for i in range(1, 8) %}
+          <label class="likert-item">
+            <input type="radio" name="overall_satisfaction" value="{{ i }}" required />
+            <span>{{ i }}</span>
+          </label>
+          {% endfor %}
+          <span class="likert-anchor right">Very satisfied</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="open_suspicion">
+          Did you notice anything unusual about the AI assistant's responses during the study?
+          Please describe briefly (or leave blank if nothing seemed unusual).
+        </label>
+        <textarea
+          name="open_suspicion"
+          id="open_suspicion"
+          rows="4"
+          placeholder="Optional — your observations here…"
+        ></textarea>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Submit and Continue</button>
+  </form>
+</div>
+{% endblock %}

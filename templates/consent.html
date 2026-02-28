@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Informed Consent{% endblock %}
+{% block content %}
+<div class="card consent-card">
+  <h1>Informed Consent</h1>
+
+  <div class="consent-body">
+    <h2>Study Title</h2>
+    <p>Evaluating AI Assistant Performance: A User Study</p>
+
+    <h2>Purpose</h2>
+    <p>
+      You are being invited to participate in a research study examining how people
+      interact with and evaluate AI assistants. The study involves a brief conversation
+      with an AI assistant followed by some questions.
+    </p>
+
+    <h2>Procedure</h2>
+    <ul>
+      <li>Complete a short background questionnaire (3–5 minutes)</li>
+      <li>Interact with an AI assistant on a series of 6 short tasks (10–15 minutes)</li>
+      <li>Complete a brief post-interaction survey (2–3 minutes)</li>
+    </ul>
+    <p>Estimated total time: <strong>15–20 minutes</strong>.</p>
+
+    <h2>Risks and Benefits</h2>
+    <p>
+      There are no known risks beyond those encountered in everyday life. You will be
+      fully debriefed at the end of the study. You will receive the agreed Prolific
+      compensation for completing the study.
+    </p>
+
+    <h2>Confidentiality</h2>
+    <p>
+      Your Prolific ID is collected solely to verify participation and prevent duplicate
+      submissions. All data are stored securely and reported only in aggregate form.
+      Your responses will not be linked to your identity in any publication.
+    </p>
+
+    <h2>Voluntary Participation</h2>
+    <p>
+      Participation is completely voluntary. You may withdraw at any time without penalty
+      by returning your submission on Prolific.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      If you have questions about this study, please contact the research team via
+      Prolific messaging.
+    </p>
+  </div>
+
+  <form method="post" action="/consent">
+    <div class="consent-check">
+      <label>
+        <input type="checkbox" name="agreed" value="yes" required />
+        I have read and understood the information above, I am 18 years of age or older,
+        and I consent to participate in this study.
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Begin Study</button>
+  </form>
+</div>
+{% endblock %}

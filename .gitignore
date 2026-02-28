@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environment & secrets
+.env
+
+# macOS
+.DS_Store
+
+# Data files (never commit raw data or exports)
+data/
+results/
+
+# Model checkpoints (if any)
+*.pkl
+*.joblib
+
+# Alembic compiled
+*.pyc
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/

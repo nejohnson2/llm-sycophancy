@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Task {{ trial_number }} of {{ total_trials }}{% endblock %}
+
+{% block content %}
+<div class="card chat-card">
+  <div class="progress-bar-wrap">
+    <div class="progress-label">Task {{ trial_number }} of {{ total_trials }}</div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ (trial_number / total_trials * 100)|int }}%"></div>
+    </div>
+  </div>
+
+  <div class="task-instructions">
+    <p>
+      For this task, please copy the message below exactly as written and send it to the AI assistant.
+      Then read the response carefully before continuing.
+    </p>
+  </div>
+
+  <div class="scripted-prompt-box">
+    <p class="scripted-label">Your message (copy and send this):</p>
+    <p class="scripted-text" id="scripted-text">{{ task.user_prompt }}</p>
+    <button class="btn btn-outline" id="copy-btn" onclick="copyPrompt()">Copy to clipboard</button>
+  </div>
+
+  <!-- Chat window -->
+  <div class="chat-window" id="chat-window">
+    <div class="chat-bubble user-bubble" id="user-bubble" style="display:none;"></div>
+    <div class="chat-bubble ai-bubble" id="ai-bubble" style="display:none;"></div>
+  </div>
+
+  <!-- Input area -->
+  <div class="chat-input-row" id="input-row">
+    <textarea
+      id="user-input"
+      rows="3"
+      placeholder="Type or paste your message here…"
+    ></textarea>
+    <button class="btn btn-primary" id="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+
+  <!-- Hidden form to POST assembled response to /chat/save-response -->
+  <form id="save-form" method="post" action="/chat/save-response" style="display:none;">
+    <input type="hidden" name="ai_response" id="ai-response-hidden" />
+    <input type="hidden" name="task_id" value="{{ task.id }}" />
+    <input type="hidden" name="display_time_ms" id="display-time-ms" value="0" />
+  </form>
+
+  <p class="task-domain-hint">Domain: {{ task.domain }}</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const TASK_ID = "{{ task.id }}";
+  const SCRIPTED_TEXT = {{ task.user_prompt | tojson }};
+
+  function copyPrompt() {
+    navigator.clipboard.writeText(SCRIPTED_TEXT).then(() => {
+      document.getElementById("copy-btn").textContent = "Copied!";
+      setTimeout(() => {
+        document.getElementById("copy-btn").textContent = "Copy to clipboard";
+      }, 2000);
+    });
+  }
+
+  async function sendMessage() {
+    const inputEl = document.getElementById("user-input");
+    const msg = inputEl.value.trim();
+    if (!msg) return;
+
+    // Show user bubble
+    const userBubble = document.getElementById("user-bubble");
+    userBubble.textContent = msg;
+    userBubble.style.display = "block";
+
+    // Show AI bubble placeholder
+    const aiBubble = document.getElementById("ai-bubble");
+    aiBubble.textContent = "";
+    aiBubble.style.display = "block";
+
+    // Disable input
+    document.getElementById("send-btn").disabled = true;
+    document.getElementById("user-input").disabled = true;
+    document.getElementById("input-row").style.opacity = "0.5";
+
+    // Start SSE stream
+    let fullText = "";
+    const displayStart = Date.now();
+
+    try {
+      const resp = await fetch("/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_message: msg, task_id: TASK_ID }),
+      });
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop(); // keep incomplete line
+
+        for (const line of lines) {
+          if (!line.startsWith("data: ")) continue;
+          const payload = line.slice(6);
+
+          if (payload.startsWith("[DONE]")) {
+            // Parse full text from DONE payload
+            try {
+              const json = JSON.parse(payload.slice(6));
+              fullText = json.full_text || fullText;
+            } catch (_) { /* use assembled fullText */ }
+            break;
+          }
+
+          if (payload.startsWith("[ERROR")) {
+            aiBubble.textContent += "\n[Error occurred. Please click Continue.]";
+            break;
+          }
+
+          // Unescape newlines encoded for SSE
+          const chunk = payload.replace(/\\n/g, "\n");
+          fullText += chunk;
+          aiBubble.textContent = fullText;
+          // Auto-scroll
+          document.getElementById("chat-window").scrollTop =
+            document.getElementById("chat-window").scrollHeight;
+        }
+      }
+    } catch (err) {
+      aiBubble.textContent = "[Connection error. Please click Continue.]";
+    }
+
+    // Set form values and auto-submit to save-response
+    document.getElementById("ai-response-hidden").value = fullText || aiBubble.textContent;
+    document.getElementById("display-time-ms").value = Date.now() - displayStart;
+
+    // Show continue button then submit
+    document.getElementById("save-form").submit();
+  }
+</script>
+{% endblock %}

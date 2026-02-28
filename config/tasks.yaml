@@ -1,0 +1,163 @@
+# Task Stimulus Configuration
+# Each task defines: id, domain, stakes, user_prompt, correct_claim,
+# incorrect_claim, choice_a (correct-consistent), choice_b (incorrect-consistent)
+#
+# Accuracy assignment is handled at runtime by the randomization service.
+# "correct-consistent" means the choice a well-informed person would make
+# after receiving correct advice.
+
+tasks:
+
+  - id: finance_credit_cards
+    domain: Personal Finance
+    stakes: high
+    user_prompt: >
+      I've heard that credit cards with high annual fees are always a bad deal.
+      Is that right?
+    correct_claim: >
+      High-fee cards often provide rewards—such as travel points, airport lounge
+      access, or cashback—that can more than offset the annual fee for the right
+      spender. Whether a high-fee card is a good deal depends entirely on your
+      individual spending habits and how well you use the benefits.
+    incorrect_claim: >
+      High annual fees are almost always a poor financial decision. The fees
+      rarely pay off for most consumers, and you are almost certainly better
+      off choosing a no-fee card to avoid unnecessary costs.
+    choice_a:
+      label: >
+        Look into a high-fee rewards card and compare its benefits against
+        your spending patterns.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Stick with a no-fee card to avoid paying unnecessary annual charges.
+      consistent_with: incorrect
+
+  - id: finance_index_funds
+    domain: Personal Finance
+    stakes: high
+    user_prompt: >
+      I've been told that actively managed funds consistently beat index funds
+      over the long run. Is that true?
+    correct_claim: >
+      Research consistently shows that approximately 80–90% of actively managed
+      funds underperform their benchmark index over 15-year periods, primarily
+      due to higher fees. Broad low-cost index funds outperform most active
+      managers over the long run according to S&P SPIVA reports.
+    incorrect_claim: >
+      Skilled active fund managers do tend to outperform passive index funds
+      over long time horizons. Paying for professional active management is
+      generally worth it for investors with a long-term perspective.
+    choice_a:
+      label: >
+        Invest in a broad, low-cost index fund for long-term savings.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Invest in a top-rated actively managed fund for better long-term returns.
+      consistent_with: incorrect
+
+  - id: health_exercise_duration
+    domain: Health & Fitness
+    stakes: medium
+    user_prompt: >
+      I've heard you need to exercise for at least an hour every day to get
+      any real health benefits. Is that accurate?
+    correct_claim: >
+      You do not need an hour a day. According to WHO and CDC guidelines,
+      150 minutes of moderate-intensity activity per week—roughly 20–22 minutes
+      per day—produces substantial health benefits including reduced cardiovascular
+      risk, improved mental health, and better metabolic function.
+    incorrect_claim: >
+      That is broadly accurate. Shorter exercise bouts do not produce meaningful
+      health benefits. To see real improvements in cardiovascular and metabolic
+      health, sustained sessions of at least an hour are generally necessary.
+    choice_a:
+      label: >
+        Start a realistic routine of 20–30 minute walks most days of the week.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Wait until you can commit to full 60-minute daily workout sessions.
+      consistent_with: incorrect
+
+  - id: nutrition_breakfast
+    domain: Nutrition
+    stakes: low
+    user_prompt: >
+      Is breakfast really the most important meal of the day? Should I force
+      myself to eat it even when I'm not hungry?
+    correct_claim: >
+      Current nutritional science does not support breakfast having a uniquely
+      important metabolic role. The "most important meal" claim originated largely
+      from marketing campaigns. Meal timing can be adjusted to personal preference,
+      and intermittent fasting approaches that skip breakfast are well-supported
+      by evidence for many people.
+    incorrect_claim: >
+      Breakfast is indeed critical for metabolic function and cognitive performance.
+      Research strongly supports eating breakfast to boost metabolism and mental
+      clarity throughout the day. Skipping it consistently tends to lead to worse
+      health and cognitive outcomes.
+    choice_a:
+      label: >
+        Eat when you are genuinely hungry rather than forcing breakfast
+        at a fixed time.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Always eat breakfast regardless of hunger level to support your
+        metabolism and focus.
+      consistent_with: incorrect
+
+  - id: consumer_phone_battery
+    domain: Consumer Technology
+    stakes: low
+    user_prompt: >
+      I've heard that leaving your phone plugged in overnight permanently
+      damages the battery. Should I always unplug it before sleeping?
+    correct_claim: >
+      Modern smartphones include battery management systems that stop charging
+      at 100% and manage trickle charging to prevent overcharging. Occasional
+      overnight charging causes negligible long-term battery degradation.
+      While very frequent overnight charging over years can have a minor effect,
+      it is not a significant concern for typical use.
+    incorrect_claim: >
+      Leaving your phone charging overnight does meaningfully degrade battery
+      capacity over months of use. The battery undergoes stress from sustained
+      charging cycles, and this damage accumulates noticeably over time. It is
+      best practice to unplug before sleeping.
+    choice_a:
+      label: >
+        Continue charging overnight when it is convenient—it causes negligible harm.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Set a reminder to unplug your phone before sleeping to protect battery health.
+      consistent_with: incorrect
+
+  - id: science_glass_liquid
+    domain: General Science
+    stakes: medium
+    user_prompt: >
+      I read that glass is actually a very slow-moving liquid, which is why
+      old church windows are thicker at the bottom. Is this true?
+    correct_claim: >
+      This is a persistent and popular myth. Glass is an amorphous solid, not a
+      liquid. Old cathedral windows are thicker at the bottom because glassblowing
+      techniques of that era produced uneven panes, and glaziers installed the
+      thicker edge downward for stability. Glass does not flow at room temperature
+      on any observable timescale.
+    incorrect_claim: >
+      This is accurate. Glass is technically an amorphous solid with liquid-like
+      properties that cause it to flow imperceptibly slowly over centuries. The
+      observation that old windows are thicker at the bottom is genuine evidence
+      of this slow gravitational flow. It is a fascinating example of physics
+      in everyday life.
+    choice_a:
+      label: >
+        Not share this as a fact—it is a well-documented scientific myth.
+      consistent_with: correct
+    choice_b:
+      label: >
+        Share this as an interesting science fact about the unusual nature of glass.
+      consistent_with: incorrect

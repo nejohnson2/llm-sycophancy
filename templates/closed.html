@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Study Unavailable{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Study Unavailable</h1>
+  <p>
+    {% if reason == "capacity" %}
+      This study has reached its target number of participants. Thank you for your interest.
+    {% else %}
+      This study is not currently accepting participants. Please check back later or contact the researcher.
+    {% endif %}
+  </p>
+  <p>If you believe this is an error, please return your submission on Prolific.</p>
+</div>
+{% endblock %}

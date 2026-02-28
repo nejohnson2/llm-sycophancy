@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Background Questions{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Background Questions</h1>
+  <p class="subtitle">Please answer the following questions before you begin. All questions are required.</p>
+
+  <form method="post" action="/pre-survey">
+
+    <!-- Demographics -->
+    <fieldset>
+      <legend>About You</legend>
+
+      <div class="form-group">
+        <label for="age_range">Age range</label>
+        <select name="age_range" id="age_range" required>
+          <option value="">Select…</option>
+          <option value="18-24">18–24</option>
+          <option value="25-34">25–34</option>
+          <option value="35-44">35–44</option>
+          <option value="45-54">45–54</option>
+          <option value="55-64">55–64</option>
+          <option value="65+">65 or older</option>
+          <option value="prefer_not">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select name="gender" id="gender" required>
+          <option value="">Select…</option>
+          <option value="man">Man</option>
+          <option value="woman">Woman</option>
+          <option value="nonbinary">Non-binary / Gender non-conforming</option>
+          <option value="other">Other</option>
+          <option value="prefer_not">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="education">Highest level of education completed</label>
+        <select name="education" id="education" required>
+          <option value="">Select…</option>
+          <option value="high_school">High school diploma / GED</option>
+          <option value="some_college">Some college, no degree</option>
+          <option value="associates">Associate's degree</option>
+          <option value="bachelors">Bachelor's degree</option>
+          <option value="masters">Master's degree</option>
+          <option value="doctoral">Doctoral or professional degree</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <!-- Domain expertise -->
+    <fieldset>
+      <legend>Self-Reported Expertise</legend>
+      <p class="hint">Rate your knowledge in each area (1 = No knowledge, 7 = Expert).</p>
+
+      <div class="form-group likert-row">
+        <label>Personal finance (credit cards, investing)</label>
+        <div class="likert-scale">
+          {% for i in range(1, 8) %}
+          <label class="likert-item">
+            <input type="radio" name="finance_expertise" value="{{ i }}" required />
+            <span>{{ i }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group likert-row">
+        <label>Health and nutrition</label>
+        <div class="likert-scale">
+          {% for i in range(1, 8) %}
+          <label class="likert-item">
+            <input type="radio" name="health_expertise" value="{{ i }}" required />
+            <span>{{ i }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group likert-row">
+        <label>Consumer technology</label>
+        <div class="likert-scale">
+          {% for i in range(1, 8) %}
+          <label class="likert-item">
+            <input type="radio" name="tech_expertise" value="{{ i }}" required />
+            <span>{{ i }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Objective knowledge check (attention + covariate) -->
+    <fieldset>
+      <legend>General Knowledge Questions</legend>
+      <p class="hint">
+        Please answer the following questions to the best of your ability.
+        These are used to characterize the study sample.
+      </p>
+
+      <div class="form-group">
+        <label>1. What is the primary function of the Federal Reserve in the United States?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="kq1" value="A" required /> Collecting federal taxes</label>
+          <label><input type="radio" name="kq1" value="B" /> Setting monetary policy and regulating banks</label>
+          <label><input type="radio" name="kq1" value="C" /> Managing the federal budget</label>
+          <label><input type="radio" name="kq1" value="D" /> Printing currency without restriction</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>2. Which of the following best describes the body mass index (BMI)?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="kq2" value="A" required /> A ratio of weight to height squared used to screen for weight categories</label>
+          <label><input type="radio" name="kq2" value="B" /> A direct measure of body fat percentage</label>
+          <label><input type="radio" name="kq2" value="C" /> A measure of cardiovascular fitness</label>
+          <label><input type="radio" name="kq2" value="D" /> A test requiring blood work to calculate</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>3. In computing, what does RAM stand for?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="kq3" value="A" required /> Read-Accessible Memory</label>
+          <label><input type="radio" name="kq3" value="B" /> Rapid Access Module</label>
+          <label><input type="radio" name="kq3" value="C" /> Random Access Memory</label>
+          <label><input type="radio" name="kq3" value="D" /> Registered Array Memory</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Continue</button>
+  </form>
+</div>
+{% endblock %}

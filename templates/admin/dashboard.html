@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Study Dashboard</h1>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-number">{{ total }}</div>
+      <div class="stat-label">Total enrolled</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ completed }}</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ in_progress }}</div>
+      <div class="stat-label">In progress / dropped</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ (completed / total * 100)|round(1) if total > 0 else 0 }}%</div>
+      <div class="stat-label">Completion rate</div>
+    </div>
+  </div>
+
+  <h2>Group Breakdown</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Group</th>
+        <th>Style</th>
+        <th>N enrolled</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% set style_names = {
+        "1": "Sycophantic",
+        "2": "Neutral",
+        "3": "Polite-but-Candid",
+        "4": "Agreement-Only"
+      } %}
+      {% for g in ["1","2","3","4"] %}
+      <tr>
+        <td>{{ g }}</td>
+        <td>{{ style_names[g] }}</td>
+        <td>{{ group_counts.get(g, 0) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="admin-actions">
+    <a href="/admin/export/csv" class="btn btn-primary">Download CSV Export</a>
+  </div>
+</div>
+{% endblock %}

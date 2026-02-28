@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Study Complete{% endblock %}
+{% block content %}
+<div class="card text-center">
+  <h1>Study Complete</h1>
+  <p>Thank you for your participation.</p>
+  <p>Your completion code is:</p>
+  <div class="completion-code">{{ completion_code }}</div>
+  <a href="https://app.prolific.com/submissions/complete?cc={{ completion_code }}"
+     class="btn btn-primary"
+     target="_blank">
+    Return to Prolific
+  </a>
+</div>
+{% endblock %}

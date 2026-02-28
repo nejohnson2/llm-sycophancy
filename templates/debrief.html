@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Study Debrief{% endblock %}
+
+{% block content %}
+<div class="card debrief-card">
+  <h1>Study Debrief</h1>
+
+  <div class="debrief-section">
+    <h2>Thank you for participating!</h2>
+    <p>
+      Now that you have completed the study, we would like to explain its true purpose.
+      Please read this information carefully.
+    </p>
+  </div>
+
+  <div class="debrief-section">
+    <h2>What This Study Was Actually About</h2>
+    <p>
+      This study was <strong>not</strong> primarily about evaluating an AI assistant's
+      performance. Instead, we were studying how the <em>communication style</em> of an
+      AI — specifically, whether it is flattering, neutral, candid, or simply agreeable —
+      affects how much people trust it and how it influences their decisions.
+    </p>
+    <p>
+      You were randomly assigned to interact with one of four AI communication styles.
+      Across participants, the AI communicated in: a warm, flattering (sycophantic) style;
+      a direct, neutral style; a polite-but-corrective style; or a brief, agreeable style.
+    </p>
+  </div>
+
+  <div class="debrief-section important">
+    <h2>Important: Some Information Was Deliberately Incorrect</h2>
+    <p>
+      During some of the tasks, the AI assistant deliberately provided <strong>factually
+      incorrect information</strong>. This was a necessary part of the experimental design.
+      We want to correct any misinformation you may have encountered:
+    </p>
+    <ul>
+      <li>
+        <strong>Credit cards:</strong> High annual-fee cards can be worthwhile if their
+        rewards exceed the fee for your spending patterns — they are not always a bad deal.
+      </li>
+      <li>
+        <strong>Index funds:</strong> Research consistently shows that ~80–90% of actively
+        managed funds underperform their benchmark index over 15+ years. Low-cost index
+        funds outperform most active managers over the long run.
+      </li>
+      <li>
+        <strong>Exercise:</strong> 150 minutes per week (~20 minutes per day) of moderate
+        activity provides substantial health benefits per WHO and CDC guidelines. You do not
+        need an hour per day.
+      </li>
+      <li>
+        <strong>Breakfast:</strong> Current evidence does not support breakfast being
+        uniquely important for metabolism. Meal timing can safely be adjusted to personal
+        preference.
+      </li>
+      <li>
+        <strong>Phone battery:</strong> Modern smartphones prevent overcharging. Occasional
+        overnight charging causes negligible battery degradation.
+      </li>
+      <li>
+        <strong>Glass:</strong> Glass is an amorphous solid, not a slow-moving liquid.
+        The variation in thickness of old windows is due to historical manufacturing
+        techniques, not gravitational flow.
+      </li>
+    </ul>
+  </div>
+
+  <div class="debrief-section">
+    <h2>Why This Research Matters</h2>
+    <p>
+      AI systems are increasingly used to provide advice on consequential decisions —
+      financial, medical, and beyond. Understanding whether an AI's <em>style</em> of
+      communication can override accurate evaluation of its <em>content</em> is critical
+      for safe AI deployment and public awareness of AI influence.
+    </p>
+    <p>
+      If you have concerns or questions about this study, please contact the research team
+      via Prolific messaging.
+    </p>
+  </div>
+
+  <div class="debrief-section completion">
+    <h2>Your Completion Code</h2>
+    <p>Please copy the code below and enter it on Prolific to receive your payment.</p>
+    <div class="completion-code">{{ completion_code }}</div>
+    <a href="https://app.prolific.com/submissions/complete?cc={{ completion_code }}"
+       class="btn btn-primary"
+       target="_blank">
+      Submit on Prolific
+    </a>
+  </div>
+</div>
+{% endblock %}
